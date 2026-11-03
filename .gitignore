@@ -1,0 +1,5 @@
+data/
+*.duckdb
+target/
+logs/
+.DS_Store
