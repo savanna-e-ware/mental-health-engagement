@@ -1,0 +1,9 @@
+name: mental_health_engagement
+version: '1.0.0'
+profile: mental_health_engagement
+model-paths: ["models"]
+
+models:
+  mental_health_engagement:
+    staging:
+      +materialized: view

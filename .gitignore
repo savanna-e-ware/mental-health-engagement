@@ -4,3 +4,5 @@ target/
 logs/
 .DS_Store
 *.wal
+.venv/
+.user.yml

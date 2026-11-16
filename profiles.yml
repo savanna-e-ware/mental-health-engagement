@@ -1,0 +1,6 @@
+mental_health_engagement:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: engagement.duckdb
