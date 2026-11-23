@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_user_first_session
+    description: One row per user with sign-up time, first session time (NULL if never) and a 1/0 flag for a first session within 7 days
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+      - name: activated_7d
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
