@@ -19,3 +19,26 @@ models:
               arguments:
                 values: [0, 1]
                 quote: false
+
+  - name: int_user_weekly_activity
+    description: One row per user per week after sign-up in which they were active (first session, session or message), with event counts
+    data_tests:
+      - unique:
+          column_name: "(user_id || '-' || week_number)"   # one row per user per week
+    columns:
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+      - name: week_number
+        data_tests:
+          - not_null
+      - name: test_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['reminder', 'no_reminder']
