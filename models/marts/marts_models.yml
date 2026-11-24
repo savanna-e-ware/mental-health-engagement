@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fct_funnel
+    description: One row per test group with the number and share of sign-ups reaching each funnel step (first session, active in week 1, active in week 4)
+    columns:
+      - name: test_group
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_cohort_retention
+    description: One row per sign-up week and week after sign-up, with cohort size, active users and retention %
+    data_tests:
+      - unique:
+          column_name: "(CAST(signup_week AS VARCHAR) || '-' || week_number)"   # one row per cohort per week
+    columns:
+      - name: retention_pct
+        data_tests:
+          - not_null
