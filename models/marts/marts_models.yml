@@ -18,3 +18,41 @@ models:
       - name: retention_pct
         data_tests:
           - not_null
+
+  - name: fct_ab_test_groups
+    description: One row per user in the reminder A/B test (complete 7-day windows only), with test group and a 1/0 flag for a first session within 7 days
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+      - name: test_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['reminder', 'no_reminder']
+      - name: activated_7d
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+  - name: fct_ab_test_result
+    description: One row with the A/B test result (rate per group, difference, z-score, 95% CI, SRM share)
+    columns:
+      - name: n_t
+        data_tests:
+          - not_null
+      - name: n_c
+        data_tests:
+          - not_null
+      - name: z_score
+        data_tests:
+          - not_null
