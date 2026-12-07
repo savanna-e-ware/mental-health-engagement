@@ -5,4 +5,6 @@ sources:
     schema: main
     tables:
       - name: raw_users
+        description: Raw users loaded from data/users.csv (synthetic, made by python/generate_events.py)
       - name: raw_events
+        description: Raw events loaded from data/events.csv (synthetic, made by python/generate_events.py)

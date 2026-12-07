@@ -5,10 +5,12 @@ models:
     description: One row per user, with sign-up time, test group and platform
     columns:
       - name: user_id
+        description: Unique id for each user
         data_tests:
           - unique
           - not_null
       - name: test_group
+        description: A/B test group assigned at sign-up (reminder or no_reminder)
         data_tests:
           - not_null
           - accepted_values:
@@ -16,13 +18,15 @@ models:
                 values: ['reminder', 'no_reminder']
 
   - name: stg_events
-    description: One row per event
+    description: One row per event (sign_up, first_session, session, message, cancel), with user, timestamp, test group and channel
     columns:
       - name: event_id
+        description: Unique id for each event
         data_tests:
           - unique
           - not_null
       - name: user_id
+        description: The user who did the event
         data_tests:
           - not_null
           - relationships:
@@ -30,12 +34,14 @@ models:
                 to: ref('stg_users')
                 field: user_id
       - name: event_type
+        description: Event type (sign_up, first_session, session, message or cancel)
         data_tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ['sign_up', 'first_session', 'session', 'message', 'cancel']
       - name: test_group
+        description: The user's A/B test group, copied onto each event
         data_tests:
           - not_null
           - accepted_values:

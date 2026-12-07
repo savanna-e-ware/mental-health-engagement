@@ -5,6 +5,7 @@ models:
     description: One row per user with sign-up time, first session time (NULL if never) and a 1/0 flag for a first session within 7 days
     columns:
       - name: user_id
+        description: Unique id for each user
         data_tests:
           - unique
           - not_null
@@ -13,6 +14,7 @@ models:
                 to: ref('stg_users')
                 field: user_id
       - name: activated_7d
+        description: 1 if the user had a first session within 7 days of sign-up, else 0
         data_tests:
           - not_null
           - accepted_values:
@@ -27,6 +29,7 @@ models:
           column_name: "(user_id || '-' || week_number)"   # one row per user per week
     columns:
       - name: user_id
+        description: The active user
         data_tests:
           - not_null
           - relationships:
@@ -34,9 +37,11 @@ models:
                 to: ref('stg_users')
                 field: user_id
       - name: week_number
+        description: Weeks since sign-up (0 = the sign-up week)
         data_tests:
           - not_null
       - name: test_group
+        description: The user's A/B test group
         data_tests:
           - not_null
           - accepted_values:

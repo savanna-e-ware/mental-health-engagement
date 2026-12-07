@@ -5,6 +5,7 @@ models:
     description: One row per test group with the number and share of sign-ups reaching each funnel step (first session, active in week 1, active in week 4)
     columns:
       - name: test_group
+        description: A/B test group (one row each)
         data_tests:
           - unique
           - not_null
@@ -16,6 +17,7 @@ models:
           column_name: "(CAST(signup_week AS VARCHAR) || '-' || week_number)"   # one row per cohort per week
     columns:
       - name: retention_pct
+        description: Active users ÷ cohort size, as a percentage
         data_tests:
           - not_null
 
@@ -23,6 +25,7 @@ models:
     description: One row per user in the reminder A/B test (complete 7-day windows only), with test group and a 1/0 flag for a first session within 7 days
     columns:
       - name: user_id
+        description: Unique id for each user in the test
         data_tests:
           - unique
           - not_null
@@ -31,12 +34,14 @@ models:
                 to: ref('stg_users')
                 field: user_id
       - name: test_group
+        description: reminder or no_reminder
         data_tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ['reminder', 'no_reminder']
       - name: activated_7d
+        description: 1 if the user had a first session within 7 days of sign-up, else 0
         data_tests:
           - not_null
           - accepted_values:
@@ -48,11 +53,14 @@ models:
     description: One row with the A/B test result (rate per group, difference, z-score, 95% CI, SRM share)
     columns:
       - name: n_t
+        description: Number of users in the reminder (treatment) group
         data_tests:
           - not_null
       - name: n_c
+        description: Number of users in the no-reminder (control) group
         data_tests:
           - not_null
       - name: z_score
+        description: How many standard errors apart the two activation rates are; above 1.96 means significant at 95%
         data_tests:
           - not_null
