@@ -14,7 +14,7 @@ start using the app in their first week and it didn't push more people to cancel
 - **No harm to cancellations:** 37.0% of the reminder group cancelled vs 38.6%
   without, so the reminder doesn't drive people away.
 - **Early sign it lasts:** 22.2% of the reminder group were still active in week 4,
-  vs 19.7% without. This wasn't formally tested, so treat it as a promising sign
+  vs 19.8% without. This wasn't formally tested, so treat it as a promising sign
   rather than proof.
 
 ## Risks and limits

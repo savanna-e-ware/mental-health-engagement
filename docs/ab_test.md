@@ -65,10 +65,10 @@ The whole interval is above zero, so the reminder raised activation. The lower e
 ### Secondary metric: week-4 retention
 | Group | Active in week 4 | Rate |
 |---|---|---|
-| Reminder | 559 | 22.2% |
-| No reminder | 489 | 19.7% |
+| Reminder | 558 | 22.2% |
+| No reminder | 493 | 19.8% |
 
-Week-4 retention is 2.5 points higher in the reminder group. This was not tested
+Week-4 retention is 2.4 points higher in the reminder group. This was not tested
 for significance; it suggests the extra activations were not just one-off sessions.
 
 ### Guardrail: cancellations
